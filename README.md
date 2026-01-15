@@ -1,36 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Campus Water Refill Station Locator
+
+A mobile-first web application for locating water refill stations on campus with an admin dashboard for managing stations. Built with Next.js 15, Leaflet maps, and an eco-friendly UI.
+
+## Features
+
+### User Features
+- **Interactive Campus Map**: Full-screen responsive map with custom water drop markers
+- **Real-time Filtering**: Search and filter stations by location, status, and water temperature
+- **Geolocation**: "Near Me" button to find closest stations with distance and walking time
+- **Station Details**: Detailed information drawer with directions to external map apps
+- **Status Indicators**: Color-coded markers (Blue: Operational, Grey: Maintenance, Red: Empty)
+
+### Admin Features
+- **Secure Login**: Simple authentication system (demo: admin@campus.edu / admin123)
+- **Station Management**: Full CRUD operations for water stations
+- **Interactive Map Picker**: Click-to-select coordinates when adding/editing stations
+- **Statistics Dashboard**: Real-time overview of station counts by status
+- **Data Persistence**: Changes saved to localStorage for session persistence
+
+## Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS with custom eco-friendly theme
+- **Components**: Shadcn UI
+- **Icons**: Lucide React
+- **Maps**: Leaflet with React-Leaflet
+- **Date Handling**: date-fns
 
 ## Getting Started
 
-First, run the development server:
+### Installation
 
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Usage
 
-To learn more about Next.js, take a look at the following resources:
+### User Interface
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Browse Stations**: View all water stations on the interactive map
+2. **Search**: Use the search bar to find stations by building or location name
+3. **Filter**: Apply filters for location type, status, or water temperature
+4. **Find Nearby**: Click the "Near Me" button to locate closest stations
+5. **View Details**: Click any marker to see detailed station information
+6. **Get Directions**: Use the "Get Directions" button to navigate using your preferred map app
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Admin Dashboard
 
-## Deploy on Vercel
+1. **Login**: Navigate to `/admin/login`
+   - Email: `admin@campus.edu`
+   - Password: `admin123`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+2. **Manage Stations**:
+   - **Add**: Click "Add Station" and fill in the form
+   - **Edit**: Click the edit icon on any station row
+   - **Delete**: Click the delete icon and confirm
+   - **Reset**: Use "Reset to Default" to restore original data
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3. **Map Picker**: When adding/editing, click on the map to select coordinates
+
+## Customization
+
+### Campus Coordinates
+
+Update campus center in `lib/data/mock-stations.ts`:
+
+```typescript
+export const CAMPUS_CENTER = {
+  lat: YOUR_LATITUDE,
+  lng: YOUR_LONGITUDE
+};
+```
+
+### Mock Data
+
+Edit station data in `lib/data/mock-stations.ts` to match your campus locations.
+
+### Theme Colors
+
+Modify colors in `app/globals.css` (CSS variables in `:root`).
+
+## Data Persistence
+
+- **User Side**: Reads from localStorage (merged with mock data)
+- **Admin Side**: All changes saved to localStorage
+- **Reset**: Admin can reset to default mock data
+
+## Browser Compatibility
+
+- Modern browsers with ES6+ support
+- Geolocation API required for "Near Me" feature
+- localStorage required for admin persistence
